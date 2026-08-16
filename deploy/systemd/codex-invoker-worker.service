@@ -1,0 +1,28 @@
+[Unit]
+Description=Codex Invoker single worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/workspace/codex-invoker
+EnvironmentFile=%h/.config/codex-invoker/env
+ExecStart=%h/.local/share/pnpm/pnpm start:worker
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/codex-invoker %h/.local/state/codex-invoker %h/.cache/codex-invoker %h/.codex
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=codex-invoker.target

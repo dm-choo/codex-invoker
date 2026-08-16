@@ -1,0 +1,6 @@
+[Unit]
+Description=Codex Invoker API and worker
+Wants=codex-invoker-api.service codex-invoker-worker.service
+
+[Install]
+WantedBy=default.target

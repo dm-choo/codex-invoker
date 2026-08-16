@@ -1,0 +1,28 @@
+{
+  "projects": [
+    {
+      "slug": "example-docs",
+      "remoteUrl": "/absolute/path/to/example.git",
+      "targetBranch": "main",
+      "docsRoot": "docs",
+      "taskPolicies": {
+        "canonical-doc-update": {
+          "allowedPaths": ["docs/**"],
+          "forbiddenPaths": ["src/**", "public/**", "package.json"]
+        }
+      },
+      "requiredIndexDirectories": ["docs", "docs/adr"],
+      "statusVocabulary": ["accepted", "under-validation", "provisional", "deferred"],
+      "validationCommands": [],
+      "pushPolicy": {
+        "mode": "direct",
+        "allowedTaskKinds": ["canonical-doc-update"]
+      },
+      "commitIdentity": {
+        "name": "Codex Invoker",
+        "email": "codex-invoker@example.invalid"
+      },
+      "staleRetryLimit": 2
+    }
+  ]
+}

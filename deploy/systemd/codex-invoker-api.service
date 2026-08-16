@@ -1,0 +1,29 @@
+[Unit]
+Description=Codex Invoker loopback API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/workspace/codex-invoker
+EnvironmentFile=%h/.config/codex-invoker/env
+ExecStart=%h/.local/share/pnpm/pnpm start:api
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/codex-invoker %h/.local/state/codex-invoker
+RestrictSUIDSGID=true
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=codex-invoker.target
